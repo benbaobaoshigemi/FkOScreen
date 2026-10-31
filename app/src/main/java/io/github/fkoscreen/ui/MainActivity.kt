@@ -76,7 +76,6 @@ fun MainScreen() {
         mutableStateOf(prefs.getBoolean(ConfigManager.KEY_THERMAL_BYPASS, false))
     }
     var fossBypass by remember { mutableStateOf(prefs.getBoolean(ConfigManager.KEY_FOSS_BYPASS, true)) }
-    var hdrRatio by remember { mutableStateOf(prefs.getBoolean(ConfigManager.KEY_HDR_RATIO, true)) }
     var darkModeStyles by remember { mutableStateOf(prefs.getBoolean(ConfigManager.KEY_DARK_MODE_STYLES, true)) }
     var colorBallAnchor by remember { mutableStateOf(prefs.getBoolean(ConfigManager.KEY_COLOR_BALL_ANCHOR, true)) }
     var aodBrightnessScale by remember {
@@ -185,10 +184,6 @@ fun MainScreen() {
             editor.putBoolean(ConfigManager.KEY_FOSS_BYPASS, true)
             needCommit = true
         }
-        if (!prefs.contains(ConfigManager.KEY_HDR_RATIO)) {
-            editor.putBoolean(ConfigManager.KEY_HDR_RATIO, true)
-            needCommit = true
-        }
         if (!prefs.contains(ConfigManager.KEY_DARK_MODE_STYLES)) {
             editor.putBoolean(ConfigManager.KEY_DARK_MODE_STYLES, true)
             needCommit = true
@@ -205,7 +200,6 @@ fun MainScreen() {
         updatePref(ConfigManager.KEY_MANUAL_PEAK, manualPeak)
         updatePref(ConfigManager.KEY_THERMAL_BYPASS, thermalBypass)
         updatePref(ConfigManager.KEY_FOSS_BYPASS, fossBypass)
-        updatePref(ConfigManager.KEY_HDR_RATIO, hdrRatio)
         updatePref(ConfigManager.KEY_DARK_MODE_STYLES, darkModeStyles)
         updatePref(ConfigManager.KEY_COLOR_BALL_ANCHOR, colorBallAnchor)
         ConfigManager.writeConfig(context, ConfigManager.KEY_AOD_BRIGHTNESS_SCALE, aodBrightnessScale)
@@ -247,15 +241,6 @@ fun MainScreen() {
                     onCheckedChange = {
                         fossBypass = it
                         updatePref(ConfigManager.KEY_FOSS_BYPASS, it)
-                    }
-                )
-                SwitchPreference(
-                    title = "修复 HDR 亮度比例",
-                    summary = "锁定 hdrSdrRatio 为 1.56，正常显示 Ultra HDR 高光",
-                    checked = hdrRatio,
-                    onCheckedChange = {
-                        hdrRatio = it
-                        updatePref(ConfigManager.KEY_HDR_RATIO, it)
                     }
                 )
                 SliderPreference(

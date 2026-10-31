@@ -16,7 +16,6 @@ class HookInit : IXposedHookLoadPackage {
                 XposedBridge.log("$TAG: Hooking system_server...")
                 BrightnessLimitHook.init(lpparam.classLoader)
                 FossBypassHook.init(lpparam.classLoader)
-                HdrRatioHook.init(lpparam.classLoader)
                 ColorBallAnchorHook.initSystemServer(lpparam.classLoader)
                 SettingsProviderHook.init(lpparam.classLoader)
                 RefreshRate144Hook.initSystemServer(lpparam.classLoader)
@@ -38,8 +37,7 @@ class HookInit : IXposedHookLoadPackage {
                 MotionSicknessHook.initSettings(lpparam.classLoader)
             }
             "com.android.systemui" -> {
-                XposedBridge.log("$TAG: Hooking com.android.systemui (HDR & QuickSettings)...")
-                HdrRatioHook.init(lpparam.classLoader)
+                XposedBridge.log("$TAG: Hooking com.android.systemui (QuickSettings)...")
                 BrightnessLimitHook.initSystemUI(lpparam.classLoader)
                 AodBrightnessHook.init(lpparam.classLoader)
             }

@@ -18,7 +18,7 @@
             android:value="true" />
         <meta-data
             android:name="xposeddescription"
-            android:value="ColorOS 屏幕显示与画质增强 (手动亮度解限/HDR比例/深色模式三档/色温球基底)" />
+            android:value="ColorOS 屏幕显示与画质增强 (手动亮度解限/深色模式三档/色温球基底)" />
         <meta-data
             android:name="xposedminversion"
             android:value="82" />

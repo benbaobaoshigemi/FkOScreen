@@ -14,7 +14,6 @@ object ConfigManager {
     const val KEY_MANUAL_PEAK = "manual_peak_brightness"
     const val KEY_THERMAL_BYPASS = "thermal_limit_bypass"
     const val KEY_FOSS_BYPASS = "foss_bypass"
-    const val KEY_HDR_RATIO = "hdr_ratio_fix"
     const val KEY_DARK_MODE_STYLES = "dark_mode_styles"
     const val KEY_COLOR_BALL_ANCHOR = "color_ball_anchor"
     const val KEY_AOD_BRIGHTNESS_SCALE = "aod_brightness_scale"
@@ -105,7 +104,6 @@ object ConfigManager {
 
     fun isFossBypassEnabled(): Boolean = getBooleanConfig(KEY_FOSS_BYPASS, true)
 
-    fun isHdrRatioEnabled(): Boolean = getBooleanConfig(KEY_HDR_RATIO, true)
 
     fun isDarkModeStylesEnabled(): Boolean = getBooleanConfig(KEY_DARK_MODE_STYLES, true)
 
